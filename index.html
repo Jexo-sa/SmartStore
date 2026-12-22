@@ -199,14 +199,9 @@
           </div>
 
           <form id="form-manager-login" class="space-y-2.5">
-            <div class="relative">
-              <input id="input-passcode" type="password" maxlength="10" dir="ltr" autocomplete="off"
-                placeholder="••••••••••"
-                class="input-field w-full px-3.5 py-2.5 text-sm font-mono tracking-wider pe-14 text-start" />
-              <span id="passcode-count" class="absolute inset-y-0 end-3 flex items-center text-[11px] font-mono text-[var(--muted)]">0/10</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px]">
-              <button type="button" id="btn-demo-fill" class="text-teal-600 dark:text-teal-400 hover:underline font-mono cursor-pointer">Mngr@2026!</button>
+            <input id="input-passcode" type="password" maxlength="10" dir="ltr" autocomplete="off"
+              class="input-field w-full px-3.5 py-2.5 text-sm font-mono tracking-wider text-start" />
+            <div class="flex items-center justify-end text-[11px]">
               <button type="button" id="btn-toggle-pass" class="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer" data-i18n="show">إظهار</button>
             </div>
             <p id="login-error" class="hidden text-[11px] text-rose-500 font-medium"></p>
@@ -1167,7 +1162,7 @@
         const invs = store.invoices;
         const totalSales = invs.reduce((s, i) => s + i.subtotal, 0);
         const totalCost = invs.reduce((s, i) => s + i.cogs, 0);
-        const netProfit = totalSales - totalCost; // Fixed formula: no double VAT subtraction
+        const netProfit = totalSales - totalCost;
         const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
 
         document.getElementById('kpi-sales').textContent = fmt(totalSales);
@@ -1334,11 +1329,6 @@
       document.getElementById('btn-logout').addEventListener('click', logout);
 
       const passInput = document.getElementById('input-passcode');
-      passInput.addEventListener('input', () => { document.getElementById('passcode-count').textContent = `${passInput.value.length}/10`; });
-      document.getElementById('btn-demo-fill').addEventListener('click', () => {
-        passInput.value = MANAGER_PASSCODE;
-        document.getElementById('passcode-count').textContent = '10/10';
-      });
       document.getElementById('btn-toggle-pass').addEventListener('click', () => {
         passInput.type = passInput.type === 'password' ? 'text' : 'password';
         document.getElementById('btn-toggle-pass').textContent = passInput.type === 'password' ? t('show') : t('hide');
